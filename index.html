@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Del chat al estante</title>
+  <meta name="description" content="Del tema que consultaste en la IA al libro en la biblioteca: catálogo, ruta de lectura y verificación.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#buscar">Ir al buscador</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="sobretitulo">Un puente entre la IA y el libro</p>
+      <h1>Del chat al estante</h1>
+      <p class="bajada">¿Le preguntaste algo a la IA? Escribe el tema y te mostramos dónde leerlo a fondo.</p>
+      <button type="button" id="texto-grande" class="boton-texto" aria-pressed="false">Aa · Texto grande</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <ol class="pasos" aria-label="Tres pasos">
+      <li><span class="num">1</span><strong>Pregunta</strong> Usa la IA para entender el panorama.</li>
+      <li><span class="num">2</span><strong>Verifica</strong> Contrasta una afirmación clave con una fuente.</li>
+      <li><span class="num">3</span><strong>Vuelve al libro</strong> Lee el capítulo original.</li>
+    </ol>
+
+    <section id="buscar" class="buscador" aria-labelledby="titulo-buscar">
+      <h2 id="titulo-buscar">¿Qué tema consultaste?</h2>
+      <form id="formulario" role="search">
+        <label for="tema" class="visualmente-oculto">Tema consultado en la IA</label>
+        <input id="tema" name="tema" type="search" autocomplete="off"
+               placeholder="Ej.: entropía, paz positiva…" required>
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="disponibles">
+        <span>Rutas disponibles:</span>
+        <div id="chips"></div>
+      </div>
+    </section>
+
+    <section id="resultados" aria-live="polite"></section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Esta página no guarda lo que escribes.</strong> No pide registro, no usa cookies y no detecta el uso de IA.</p>
+      <p>Prototipo académico de baja fidelidad · Grupo 8, Cátedra Nacional Ingeniería y Paz en Colombia, 2026.
+        No es un servicio oficial del SINAB. Las rutas marcadas como «ejemplo» aún no han sido aprobadas por bibliotecarios.</p>
+    </div>
+  </footer>
+
+  <script src="rutas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
